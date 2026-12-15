@@ -1,0 +1,4 @@
+---
+const {collection}=Astro.props;
+---
+<a class="collection-card" href={'/collections/'+collection.slug}><img src={collection.image} alt={collection.name} loading="lazy"/><h3>{collection.name}</h3></a>
