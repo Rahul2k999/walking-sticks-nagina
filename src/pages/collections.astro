@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Layout.astro'; import Header from '../components/Header.astro'; import {products} from '../data/products'; const categories=[...new Set(products.map(p=>p.category))];
+---
+<Layout title="Collections — Walking Stick Nagina"><Header/><main class="section container" style="padding-top:150px"><div class="eyebrow">Explore by craft</div><h1 class="display" style="font-size:clamp(3rem,7vw,6rem)">Our collections.</h1><div class="grid collection-grid" style="margin-top:35px">{categories.map((name,i)=><a class="collection" href={`/collections/${name.toLowerCase().replaceAll(' ','-')}`}><div><span class="eyebrow">Collection {String(i+1).padStart(2,'0')}</span><h3>{name}</h3></div></a>)}</div></main></Layout>

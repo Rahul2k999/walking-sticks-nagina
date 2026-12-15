@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Layout.astro'; import Header from '../components/Header.astro'; import ProductCard from '../components/ProductCard.astro'; import {products} from '../data/products';
+---
+<Layout title="Shop Walking Sticks — Walking Stick Nagina"><Header/><main class="section container" style="padding-top:180px"><div class="eyebrow">The catalogue</div><h1 class="display" style="font-size:clamp(3rem,7vw,6rem);margin:14px 0">Walking sticks,<br/><span class="serif" style="color:var(--champagne);font-style:italic">made with intent.</span></h1><p class="muted" style="max-width:560px;margin-bottom:45px">Explore our initial catalogue of wooden walking sticks, traditional lathis and bamboo sticks. Enquire for availability, specifications and wholesale orders.</p><div class="grid product-grid">{products.map(product=><ProductCard product={product}/>)}</div></main></Layout>
