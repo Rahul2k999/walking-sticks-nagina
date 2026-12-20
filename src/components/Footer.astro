@@ -1,14 +1,17 @@
 ---
+import { assets } from '../config/assets';
+
 const year = new Date().getFullYear();
 const waHref =
   'https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.';
 ---
 <footer class="footer">
   <div class="container footer-grid">
-    <div>
+    <div class="footer-brand">
+      <img class="footer-logo" src={assets.logo} alt="Walking Stick Nagina" loading="lazy" />
       <h3 class="serif">Walking Stick Nagina</h3>
-      <p>Bhure Bhai Lathi Wale · Since 1965</p>
-      <p>Traditional walking sticks, brass handles, lathis and bamboo sticks from Nagina, District Bijnor, Uttar Pradesh.</p>
+      <p style="margin:0 0 6px">Bhure Bhai Lathi Wale · Since 1965</p>
+      <p style="margin:0">Traditional walking sticks, brass handles, lathis and bamboo sticks from Nagina, District Bijnor, Uttar Pradesh.</p>
     </div>
     <div>
       <div class="eyebrow">Explore</div>
@@ -19,7 +22,7 @@ const waHref =
     </div>
     <div class="footer-offices">
       <div class="eyebrow">Offices &amp; Contact</div>
-      <p style="margin:7px 0 10px">Proprietor: Mohammad Tarik</p>
+      <p style="margin:6px 0 8px">Proprietor: Mohammad Tarik</p>
       <div class="office-line">
         <svg class="office-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
@@ -48,16 +51,24 @@ const waHref =
 </footer>
 
 <style>
+  .footer-logo {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 0 10px;
+    mix-blend-mode: screen;
+  }
   .office-line {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin: 10px 0;
+    gap: 9px;
+    margin: 8px 0;
   }
   .office-icon {
     color: var(--gold);
     flex-shrink: 0;
-    margin-top: 3px;
+    margin-top: 2px;
   }
   .office-label {
     display: block;
@@ -72,6 +83,6 @@ const waHref =
     line-height: 1.45;
   }
   .footer-contact-links {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 </style>
