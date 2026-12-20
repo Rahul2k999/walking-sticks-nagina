@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import PageBanner from '../components/PageBanner.astro';
+import WhatsAppEnquiryForm from '../components/WhatsAppEnquiryForm.astro';
 import { wholesaleGallery } from '../data/products';
 ---
 <Layout title="Wholesale Enquiry — Walking Stick Nagina">
@@ -9,43 +10,44 @@ import { wholesaleGallery } from '../data/products';
   <PageBanner
     eyebrow="For retailers, distributors & bulk buyers"
     title="Let’s build a lasting supply."
-    subtitle="Walking Stick Nagina supplies walking sticks, brass handles and traditional lathis to partners across India."
-    image="/wholesale-gallery/all-brass-handles-group.webp"
-    imageAlt="Wholesale brass handle collection from Walking Stick Nagina"
+    subtitle="Walking Stick Nagina supplies handcrafted wooden, carved, bamboo and brass-handle walking sticks to partners across India."
+    image="/hero/wholesale-walking-sticks-banner.webp"
+    imageAlt="Collection of wooden, carved, bamboo and brass-handle walking sticks from Walking Stick Nagina"
     ctaLabel="Call +91 9528908276"
     ctaHref="tel:+919528908276"
     secondaryLabel="WhatsApp enquiry ↗"
     secondaryHref="https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products."
   />
-  <main class="section container" style="padding-top:36px">
-    <div id="enquiry" class="wholesale-inner">
-      <div>
-        <div class="eyebrow">Wholesale enquiry form</div>
-        <h2 class="serif" style="font-size:clamp(2rem,4vw,3rem);margin:8px 0 12px">Request catalogue &amp; bulk pricing.</h2>
-        <p class="muted">Tell us what you are looking for and our sales team will respond with the right catalogue details.</p>
-      </div>
-      <form class="grid" style="gap:14px" action="mailto:" method="post" enctype="text/plain">
-        <input aria-label="Customer name" placeholder="Customer name" required />
-        <input aria-label="Business name" placeholder="Business name" />
-        <input aria-label="Mobile number" placeholder="Mobile number" required />
-        <input aria-label="Email address" type="email" placeholder="Email address" />
-        <input aria-label="City and state" placeholder="City and state" />
-        <input id="wholesale-product" aria-label="Product requirement" placeholder="Product requirement" />
-        <input aria-label="Required quantity" placeholder="Required quantity" />
-        <textarea aria-label="Message" placeholder="Message" rows="5"></textarea>
-        <button class="btn" type="submit">Send enquiry ↗</button>
-      </form>
-    </div>
-
-    <section class="section wholesale-gallery-section">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Bulk &amp; Wholesale Gallery</div>
-          <h2>Group &amp; bulk supply reference.</h2>
-          <div class="gold-rule"></div>
+  <main class="section container wholesale-main">
+    <div id="enquiry" class="wholesale-split">
+      <div class="wholesale-intro">
+        <div class="eyebrow">Wholesale enquiry</div>
+        <h2 class="serif" style="font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;margin:8px 0 14px">
+          Direct factory supply from Nagina.
+        </h2>
+        <div class="gold-rule"></div>
+        <p class="muted" style="margin:0 0 18px">
+          Share your requirements below and send your enquiry directly on WhatsApp to our sales team.
+        </p>
+        <div class="checks" style="margin:0">
+          <span>Manufacturer-direct rates</span>
+          <span>Bulk &amp; retail assortments</span>
+          <span>Custom handle &amp; shaft options</span>
+          <span>All-India dispatch</span>
         </div>
       </div>
-      <div class="grid product-grid wholesale-gallery-grid">
+      <WhatsAppEnquiryForm contextLabel="Wholesale Enquiry" />
+    </div>
+
+    <section class="wholesale-gallery-section">
+      <div class="section-head" style="margin-bottom:22px">
+        <div>
+          <div class="eyebrow">Bulk &amp; Wholesale Gallery</div>
+          <h2 class="serif" style="font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 0">Group &amp; bulk supply reference.</h2>
+          <div class="gold-rule" style="margin:14px 0 0"></div>
+        </div>
+      </div>
+      <div class="grid product-grid">
         {wholesaleGallery.map((item) => (
           <article class="product">
             <div class="product-photo">
@@ -62,14 +64,31 @@ import { wholesaleGallery } from '../data/products';
     </section>
   </main>
 </Layout>
+
 <style>
-  input, textarea { background: #11100f; border: 1px solid var(--line); padding: 14px; color: var(--text); font: inherit; }
-  input:focus, textarea:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
-  .wholesale-gallery-section { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 56px; padding-bottom: 0; }
+  .wholesale-main {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+  .wholesale-split {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .wholesale-gallery-section {
+    border-top: 1px solid var(--line);
+    margin-top: 44px;
+    padding-top: 36px;
+  }
+  @media (max-width: 900px) {
+    .wholesale-split {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .wholesale-gallery-section {
+      margin-top: 34px;
+      padding-top: 28px;
+    }
+  }
 </style>
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const prod = params.get('product');
-  const input = document.querySelector<HTMLInputElement>('#wholesale-product');
-  if (prod && input) input.value = prod;
-</script>

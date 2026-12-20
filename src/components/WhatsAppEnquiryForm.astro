@@ -1,0 +1,162 @@
+---
+interface Props {
+  contextLabel?: string;
+}
+
+const { contextLabel = 'General Enquiry' } = Astro.props;
+---
+<form class="wa-form" data-context={contextLabel}>
+  <div class="wa-form-grid">
+    <label class="wa-field">
+      <span>Full Name *</span>
+      <input name="fullName" type="text" placeholder="Your full name" required />
+    </label>
+    <label class="wa-field">
+      <span>Mobile Number *</span>
+      <input name="mobile" type="tel" placeholder="+91 98XXXXXXXX" required />
+    </label>
+    <label class="wa-field">
+      <span>Business Name (Optional)</span>
+      <input name="business" type="text" placeholder="Store or company name" />
+    </label>
+    <label class="wa-field">
+      <span>City &amp; State</span>
+      <input name="location" type="text" placeholder="e.g. Delhi, UP" />
+    </label>
+    <label class="wa-field">
+      <span>Product Requirement</span>
+      <input class="wa-product-input" name="product" type="text" placeholder="Walking sticks / Brass handles" />
+    </label>
+    <label class="wa-field">
+      <span>Required Quantity</span>
+      <input name="quantity" type="text" placeholder="e.g. 50 pieces" />
+    </label>
+    <label class="wa-field wa-full">
+      <span>Additional Message (Optional)</span>
+      <textarea name="message" rows="3" placeholder="Any specific designs or enquiry notes"></textarea>
+    </label>
+  </div>
+  <button class="wa-submit" type="submit">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.93 9.93 0 0 0-8.57 14.95L2 22l5.2-1.36A9.93 9.93 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.81.82-3.01-.2-.31A8.21 8.21 0 1 1 12.04 20.14Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1.01 2.54c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.47-.29Z" />
+    </svg>
+    <span>Send Enquiry on WhatsApp</span>
+  </button>
+</form>
+
+<style>
+  .wa-form {
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid var(--line);
+    background: #0d0c0b;
+    padding: 22px;
+  }
+  .wa-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .wa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wa-field span {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--champagne);
+  }
+  .wa-field input,
+  .wa-field textarea {
+    width: 100%;
+    background: #141311;
+    border: 1px solid rgba(212, 175, 55, .32);
+    color: var(--text);
+    font: inherit;
+    font-size: .9rem;
+    padding: 0 12px;
+    transition: border-color .2s;
+  }
+  .wa-field input {
+    height: 46px;
+  }
+  .wa-field textarea {
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 82px;
+  }
+  .wa-field input:focus,
+  .wa-field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .wa-full {
+    grid-column: 1 / -1;
+  }
+  .wa-submit {
+    margin-top: 16px;
+    width: 100%;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25d366;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .2);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter .2s, transform .15s;
+  }
+  .wa-submit:hover {
+    filter: brightness(1.06);
+  }
+  .wa-submit:active {
+    transform: scale(.99);
+  }
+  @media (max-width: 640px) {
+    .wa-form {
+      padding: 16px;
+    }
+    .wa-form-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const prefill = params.get('product');
+  document.querySelectorAll<HTMLInputElement>('.wa-product-input').forEach((input) => {
+    if (prefill && !input.value) input.value = prefill;
+  });
+
+  document.querySelectorAll<HTMLFormElement>('.wa-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const val = (k: string) => String(data.get(k) || '').trim();
+      const lines = [
+        `Hello Walking Stick Nagina (${form.dataset.context || 'Enquiry'}),`,
+        `Name: ${val('fullName')}`,
+        `Mobile: ${val('mobile')}`,
+      ];
+      if (val('business')) lines.push(`Business: ${val('business')}`);
+      if (val('location')) lines.push(`City & State: ${val('location')}`);
+      if (val('product')) lines.push(`Product Requirement: ${val('product')}`);
+      if (val('quantity')) lines.push(`Required Quantity: ${val('quantity')}`);
+      if (val('message')) lines.push(`Message: ${val('message')}`);
+
+      const url = `https://wa.me/919528908276?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>
