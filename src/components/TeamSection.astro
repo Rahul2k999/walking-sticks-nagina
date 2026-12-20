@@ -1,0 +1,52 @@
+---
+const team = [
+  {
+    name: 'Iqbal Mustafa',
+    designation: 'Sales Manager',
+    image: '/emplyee/iqbal.jpeg',
+    description: 'Managing sales, customer enquiries, wholesale orders and business relationships.',
+    imgStyle: 'object-position:53% 8%;transform:scale(1.45);transform-origin:53% 8%',
+  },
+  {
+    name: 'Mohammed Haroon',
+    designation: 'Inspection Manager',
+    image: '/emplyee/haroon.jpeg',
+    description: 'Overseeing product inspection, finishing standards and quality control.',
+    imgStyle: 'object-position:73% 16%;transform:scale(1.55);transform-origin:73% 18%',
+  },
+  {
+    name: 'Faiz Khan',
+    designation: 'Manufacturing In-Charge',
+    image: '/emplyee/faiz.jpeg',
+    description: 'Overseeing manufacturing operations, production coordination and traditional craftsmanship.',
+    imgStyle: 'object-position:60% 52%;transform:scale(1.85);transform-origin:60% 50%',
+  },
+];
+---
+<section class="section container team-section">
+  <div class="team-head">
+    <div class="eyebrow">Leadership &amp; Operations</div>
+    <h2>Meet Our Team</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="grid team-grid">
+    {team.map((member) => (
+      <article class="team-card">
+        <div class="team-photo">
+          <img
+            src={member.image}
+            alt={`${member.name}, ${member.designation} — Walking Stick Nagina`}
+            style={member.imgStyle}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="team-body">
+          <span class="team-role">{member.designation}</span>
+          <h3 class="team-name">{member.name}</h3>
+          <p class="team-desc">{member.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
