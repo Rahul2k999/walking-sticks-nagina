@@ -1,0 +1,77 @@
+---
+const year = new Date().getFullYear();
+const waHref =
+  'https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.';
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3 class="serif">Walking Stick Nagina</h3>
+      <p>Bhure Bhai Lathi Wale · Since 1965</p>
+      <p>Traditional walking sticks, brass handles, lathis and bamboo sticks from Nagina, District Bijnor, Uttar Pradesh.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Explore</div>
+      <a href="/shop">Catalogue</a>
+      <a href="/our-heritage">Our Heritage</a>
+      <a href="/wholesale">Wholesale</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="footer-offices">
+      <div class="eyebrow">Offices &amp; Contact</div>
+      <p style="margin:7px 0 10px">Proprietor: Mohammad Tarik</p>
+      <div class="office-line">
+        <svg class="office-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+        </svg>
+        <div>
+          <strong class="office-label">Head Office — Delhi</strong>
+          <p class="office-addr">Parwana Road, Old Govindpura, Krishna Nagar, Delhi – 110051, India.</p>
+        </div>
+      </div>
+      <div class="office-line">
+        <svg class="office-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 21h20M4 21V9l5 3V9l5 3V4h6v17" />
+        </svg>
+        <div>
+          <strong class="office-label">Manufacturing Office — Nagina</strong>
+          <p class="office-addr">Sarai Meer, Lathi Wale, Nagina, District Bijnor, Uttar Pradesh, India.</p>
+        </div>
+      </div>
+      <div class="footer-contact-links">
+        <a href="tel:+919528908276">Call: +91 9528908276</a>
+        <a href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp: +91 9528908276</a>
+      </div>
+    </div>
+  </div>
+  <div class="container copyright">© {year} Walking Stick Nagina. All rights reserved.</div>
+</footer>
+
+<style>
+  .office-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .office-icon {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .office-label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--champagne);
+    letter-spacing: .04em;
+  }
+  .office-addr {
+    margin: 2px 0 0;
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+  .footer-contact-links {
+    margin-top: 10px;
+  }
+</style>

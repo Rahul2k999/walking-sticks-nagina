@@ -4,6 +4,7 @@ import '../styles/home-hero.css';
 import '../styles/product-catalogue.css';
 import '../styles/catalogue-layout.css';
 import FloatingContact from '../components/FloatingContact.astro';
+import Footer from '../components/Footer.astro';
 
 const {
   title = 'Walking Stick Nagina — Since 1965',
@@ -22,6 +23,7 @@ const {
   </head>
   <body>
     <slot />
+    <Footer />
     <FloatingContact whatsappMessage={whatsappMessage} />
   </body>
 </html>
