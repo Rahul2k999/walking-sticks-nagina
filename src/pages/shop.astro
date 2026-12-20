@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products, wholesaleGallery } from '../data/products';
 
@@ -81,9 +82,14 @@ const components = ['black-inlay-shaft-walking-stick'].map(bySlug);
 ---
 <Layout title="Catalogue — Walking Stick Nagina">
   <Header />
+  <PageBanner
+    eyebrow="The complete catalogue"
+    title="Walking sticks, brass handles & craft."
+    subtitle="Explore complete wooden and bamboo walking sticks, sculpted brass handles, inlay shafts and wholesale bundles crafted in Nagina."
+    image="/products/brass-eagle-head-handle-walking-stick/brass-eagle-head-handle-walking-stick.webp"
+    imageAlt="Brass Eagle Head Handle Cane from Walking Stick Nagina"
+  />
   <main id="catalogue-top" class="section container catalogue-page">
-    <div class="eyebrow">The complete catalogue</div>
-    <h1 class="display page-title">Walking sticks, brass handles &amp; craft.</h1>
 
     <div class="catalogue-toolbar">
       <nav class="cat-nav" aria-label="Catalogue sections">

@@ -1,21 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
 
 const waHref =
   'https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.';
 ---
 <Layout title="Contact — Walking Stick Nagina">
   <Header />
-  <main class="section container" style="padding-top:180px">
-    <div class="eyebrow">Start a conversation</div>
-    <h1 class="display" style="font-size:clamp(3rem,7vw,6rem)">
-      Made in Nagina.<br />
-      <span class="serif" style="color:var(--champagne);font-style:italic">Here to help.</span>
-    </h1>
-    <div class="gold-rule"></div>
-
-    <div class="contact-grid">
+  <PageBanner
+    eyebrow="Start a conversation"
+    title="Made in Nagina. Here to help."
+    subtitle="Reach our Delhi Head Office or Nagina Manufacturing Office directly by phone or WhatsApp."
+    image="/products/kamdar-lattoo-brass-handle-walking-stick/kamdar-lattoo-brass-handle-detail.webp"
+    imageAlt="Kamdar Lattoo Brass Handle from Walking Stick Nagina"
+    ctaLabel="Call +91 9528908276"
+    ctaHref="tel:+919528908276"
+    secondaryLabel="WhatsApp ↗"
+    secondaryHref={waHref}
+  />
+  <main class="section container" style="padding-top:32px">
+    <div class="contact-grid" style="margin-top:0">
       <article class="contact-card">
         <div class="contact-card-head">
           <svg class="contact-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">

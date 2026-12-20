@@ -1,20 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
 import { wholesaleGallery } from '../data/products';
 ---
 <Layout title="Wholesale Enquiry — Walking Stick Nagina">
   <Header />
-  <main class="section container" style="padding-top:180px">
+  <PageBanner
+    eyebrow="For retailers, distributors & bulk buyers"
+    title="Let’s build a lasting supply."
+    subtitle="Walking Stick Nagina supplies walking sticks, brass handles and traditional lathis to partners across India."
+    image="/wholesale-gallery/all-brass-handles-group.webp"
+    imageAlt="Wholesale brass handle collection from Walking Stick Nagina"
+    ctaLabel="Call +91 9528908276"
+    ctaHref="tel:+919528908276"
+    secondaryLabel="WhatsApp enquiry ↗"
+    secondaryHref="https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products."
+  />
+  <main class="section container" style="padding-top:36px">
     <div id="enquiry" class="wholesale-inner">
       <div>
-        <div class="eyebrow">For retailers, distributors &amp; bulk buyers</div>
-        <h1 class="display" style="font-size:clamp(3rem,6vw,5.5rem)">Let’s build a lasting supply.</h1>
-        <p class="muted">Walking Stick Nagina supplies walking sticks and traditional lathis to partners across India. Tell us what you are looking for and our team will respond with the right catalogue details.</p>
-        <div class="actions" style="margin-top:24px">
-          <a class="btn" href="tel:+919528908276">Call +91 9528908276</a>
-          <a class="btn ghost" href="https://wa.me/919528908276?text=Hello%20Walking%20Stick%20Nagina%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products." target="_blank" rel="noopener noreferrer">WhatsApp enquiry ↗</a>
-        </div>
+        <div class="eyebrow">Wholesale enquiry form</div>
+        <h2 class="serif" style="font-size:clamp(2rem,4vw,3rem);margin:8px 0 12px">Request catalogue &amp; bulk pricing.</h2>
+        <p class="muted">Tell us what you are looking for and our sales team will respond with the right catalogue details.</p>
       </div>
       <form class="grid" style="gap:14px" action="mailto:" method="post" enctype="text/plain">
         <input aria-label="Customer name" placeholder="Customer name" required />
