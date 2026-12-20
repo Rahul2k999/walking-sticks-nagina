@@ -1,5 +1,27 @@
 ---
-import '../styles/global.css'; import '../styles/home-hero.css'; import '../styles/product-catalogue.css'; import '../styles/catalogue-layout.css';
-const {title='Walking Stick Nagina — Since 1965',description='Handcrafted walking sticks and traditional lathis from Nagina, India.'}=Astro.props;
+import '../styles/global.css';
+import '../styles/home-hero.css';
+import '../styles/product-catalogue.css';
+import '../styles/catalogue-layout.css';
+import FloatingContact from '../components/FloatingContact.astro';
+
+const {
+  title = 'Walking Stick Nagina — Since 1965',
+  description = 'Handcrafted walking sticks and traditional lathis from Nagina, India.',
+  whatsappMessage,
+} = Astro.props;
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><title>{title}</title><meta name="description" content={description}/><link rel="icon" href="data:," /></head><body><slot /></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <slot />
+    <FloatingContact whatsappMessage={whatsappMessage} />
+  </body>
+</html>
