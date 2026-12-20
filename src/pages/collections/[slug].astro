@@ -1,9 +1,36 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import {collections} from '../../data/products';
-export function getStaticPaths(){return collections.map(collection=>({params:{slug:collection.slug},props:{collection}}))};
-const {collection}=Astro.props;
+import { collections } from '../../data/products';
+
+export function getStaticPaths() {
+  return collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+const anchorMap: Record<string, string> = {
+  'walking-sticks': '#walking-sticks',
+  'brass-handles': '#brass-handles',
+  'walking-stick-components': '#components',
+  'wooden-walking-sticks': '#wooden-sticks',
+  'bamboo-walking-sticks': '#bamboo-sticks',
+  'hand-carved-walking-sticks': '#hand-carved-sticks',
+  'designer-walking-sticks': '#designer-sticks',
+  'traditional-lathis': '#traditional-lathis',
+};
+const target = '/shop/' + (anchorMap[collection.slug] || '');
 ---
-<Layout title={collection.name+' — Walking Stick Nagina'}><Header/><main class="section container catalogue-page"><a href="/collections">← All collections</a><h1 class="display page-title">{collection.name}</h1><div class="grid product-grid">{collection.items.map(product=><ProductCard product={product}/>)}</div></main></Layout>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>{collection.name} — Walking Stick Nagina</title>
+  <script define:vars={{ target }}>window.location.replace(target);</script>
+</head>
+<body style="background:#050505;color:#f8f5ef;font-family:sans-serif;padding:40px">
+  <p>Redirecting to <a href={target} style="color:#d4af37">{collection.name} in Catalogue</a>…</p>
+</body>
+</html>

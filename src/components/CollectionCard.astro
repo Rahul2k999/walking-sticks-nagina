@@ -1,4 +1,15 @@
 ---
-const {collection}=Astro.props;
+const { collection } = Astro.props;
+const anchorMap: Record<string, string> = {
+  'walking-sticks': '#walking-sticks',
+  'brass-handles': '#brass-handles',
+  'walking-stick-components': '#components',
+  'wooden-walking-sticks': '#wooden-sticks',
+  'bamboo-walking-sticks': '#bamboo-sticks',
+  'hand-carved-walking-sticks': '#hand-carved-sticks',
+  'designer-walking-sticks': '#designer-sticks',
+  'traditional-lathis': '#traditional-lathis',
+};
+const href = '/shop' + (anchorMap[collection.slug] || '');
 ---
-<a class="collection-card" href={'/collections/'+collection.slug}><img src={collection.image} alt={collection.name} loading="lazy"/><h3>{collection.name}</h3></a>
+<a class="collection-card" href={href}><img src={collection.image} alt={collection.name} loading="lazy"/><h3>{collection.name}</h3></a>

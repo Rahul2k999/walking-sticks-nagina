@@ -1,7 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import CollectionCard from '../components/CollectionCard.astro';
-import {collections} from '../data/products';
 ---
-<Layout title="Collections — Walking Stick Nagina"><Header/><main class="section container catalogue-page"><div class="eyebrow">Explore by craft</div><h1 class="display page-title">Our collections.</h1><div class="grid collection-grid">{collections.map(collection=><CollectionCard collection={collection}/>)}</div></main></Layout>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0;url=/shop/" />
+  <link rel="canonical" href="/shop/" />
+  <title>Catalogue — Walking Stick Nagina</title>
+  <script>window.location.replace('/shop/');</script>
+</head>
+<body style="background:#050505;color:#f8f5ef;font-family:sans-serif;padding:40px">
+  <p>Redirecting to <a href="/shop/" style="color:#d4af37">the Walking Stick Nagina Catalogue</a>…</p>
+</body>
+</html>

@@ -1,11 +1,256 @@
 ---
-import Layout from '../layouts/Layout.astro'; import Header from '../components/Header.astro'; import ProductCard from '../components/ProductCard.astro'; import {products,collections,productCategories} from '../data/products';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, wholesaleGallery } from '../data/products';
+
+const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
+
+const walkingStickGroups = [
+  {
+    id: 'wooden-sticks',
+    title: 'Wooden & Derby Walking Sticks',
+    items: [
+      'plain-reddish-brown-derby-wooden-walking-stick',
+      'maroon-wooden-derby-cane',
+      'wooden-crook-cane-reddish',
+      'wooden-crook-cane-light',
+      'wooden-derby-twisted-walking-stick',
+      'twisted-design-walking-stick',
+    ].map(bySlug),
+  },
+  {
+    id: 'hand-carved-sticks',
+    title: 'Hand-Carved & Brass-Handle Walking Sticks',
+    items: [
+      'brass-eagle-head-handle-walking-stick',
+      'carved-brass-crook-walking-stick',
+      'brass-floral-derby-handle-walking-stick',
+      'brass-derby-twisted-wooden-cane',
+      'carved-crosshatch-derby-cane',
+      'carved-reddish-brown-derby-wooden-walking-stick',
+      'orange-carved-derby-wooden-walking-stick',
+    ].map(bySlug),
+  },
+  {
+    id: 'designer-sticks',
+    title: 'Designer & Inlay Walking Sticks',
+    items: [
+      'black-oval-pattern-walking-stick',
+      'steel-ball-knob-cane',
+      'reddish-brown-heart-diamond-inlay-wooden-walking-stick',
+      'black-handle-amber-carved-wooden-walking-stick',
+      'orange-spiral-derby-wooden-walking-stick',
+      'yellow-knob-handle-spiral-wooden-walking-stick',
+    ].map(bySlug),
+  },
+  {
+    id: 'bamboo-sticks',
+    title: 'Bamboo Walking Sticks',
+    items: [
+      'bamboo-crook-light-walking-stick',
+      'bamboo-crook-dark-walking-stick',
+      'knob-top-bamboo-walking-stick',
+      'bamboo-striped-walking-stick',
+    ].map(bySlug),
+  },
+  {
+    id: 'traditional-lathis',
+    title: 'Traditional Lathis & Staffs',
+    items: ['bamboo-stick-bans-lathi', 'police-lathi'].map(bySlug),
+  },
+];
+
+const brassHandles = [
+  'brass-lion-handle-walking-stick',
+  'brass-horse-handle-walking-stick',
+  'brass-jaguar-handle-walking-stick',
+  'kamdar-lattoo-brass-handle-walking-stick',
+  'latto-type-1-brass-walking-stick',
+  'latto-type-2-diamond-cut-walking-stick',
+  'latto-type-3-carving-walking-stick',
+  'brass-carved-knob-latto-walking-stick',
+  'brass-faceted-ball-knob-walking-stick',
+  'brass-t-branch-handle-walking-stick',
+  'brass-sword-hilt-handle-walking-stick',
+  'brass-man-hat-pipe-handle-walking-stick',
+  'brass-derby-handle-walking-stick',
+].map(bySlug);
+
+const components = ['black-inlay-shaft-walking-stick'].map(bySlug);
 ---
-<Layout title="Shop Walking Sticks — Walking Stick Nagina"><Header/><main class="section container catalogue-page"><div class="eyebrow">The catalogue</div><h1 class="display page-title">Walking sticks, made with intent.</h1><div class="shop-controls"><label>Search products<input id="product-search" type="search" placeholder="Search walking sticks"/></label><label>Collection<select id="category-filter"><option value="">All collections</option>{collections.map(c=><option value={c.name}>{c.name}</option>)}</select></label></div><div class="filter-pills" role="group" aria-label="Filter by collection"><button type="button" class="filter-pill active" data-category="">All</button>{collections.map(c=><button type="button" class="filter-pill" data-category={c.name}>{c.name}</button>)}</div><p id="result-count" aria-live="polite"></p><div class="grid product-grid">{products.filter(p=>p.image).map(product=><div class="shop-item" data-search={product.name.toLowerCase()} data-categories={JSON.stringify(productCategories(product.slug))}><ProductCard product={product}/></div>)}</div><p id="no-results" hidden>No matching designs. Try another search or collection.</p></main></Layout>
+<Layout title="Catalogue — Walking Stick Nagina">
+  <Header />
+  <main id="catalogue-top" class="section container catalogue-page">
+    <div class="eyebrow">The complete catalogue</div>
+    <h1 class="display page-title">Walking sticks, brass handles &amp; craft.</h1>
+
+    <div class="catalogue-toolbar">
+      <nav class="cat-nav" aria-label="Catalogue sections">
+        <a class="cat-link active" href="#catalogue-top" data-target="catalogue-top">All</a>
+        <a class="cat-link" href="#walking-sticks" data-target="walking-sticks">Walking Sticks</a>
+        <a class="cat-link" href="#brass-handles" data-target="brass-handles">Brass Handles</a>
+        <a class="cat-link" href="#components" data-target="components">Components</a>
+        <a class="cat-link" href="#wholesale" data-target="wholesale">Wholesale</a>
+      </nav>
+      <div class="cat-search-wrap">
+        <input id="product-search" type="search" aria-label="Search products" placeholder="Search products…" />
+        <span id="result-count" class="muted" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <p id="no-results" class="muted" hidden>No matching products found. Clear your search to view the full catalogue.</p>
+
+    <section id="walking-sticks" class="catalogue-section">
+      <div class="catalogue-section-head">
+        <div class="eyebrow">Section 01</div>
+        <h2>Complete Walking Sticks</h2>
+        <div class="gold-rule"></div>
+      </div>
+      {walkingStickGroups.map((group) => (
+        <div id={group.id} class="catalogue-group">
+          <h3 class="catalogue-group-title">{group.title}</h3>
+          <div class="grid product-grid">
+            {group.items.map((product) => (
+              <div class="shop-item" data-search={`${product.name} ${product.category} ${group.title}`.toLowerCase()}>
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section id="brass-handles" class="catalogue-section">
+      <div class="catalogue-section-head">
+        <div class="eyebrow">Section 02</div>
+        <h2>Brass Handles</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="grid product-grid">
+        {brassHandles.map((product) => (
+          <div class="shop-item" data-search={`${product.name} ${product.category}`.toLowerCase()}>
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="components" class="catalogue-section">
+      <div class="catalogue-section-head">
+        <div class="eyebrow">Section 03</div>
+        <h2>Walking Stick Components</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="grid product-grid">
+        {components.map((product) => (
+          <div class="shop-item" data-search={`${product.name} ${product.category}`.toLowerCase()}>
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="wholesale" class="catalogue-section">
+      <div class="catalogue-section-head">
+        <div class="eyebrow">Section 04</div>
+        <h2>Bulk &amp; Wholesale Gallery</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="grid product-grid">
+        {wholesaleGallery.map((item) => (
+          <article class="product">
+            <div class="product-photo">
+              <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+            </div>
+            <div class="product-body">
+              <span class="eyebrow">{item.category}</span>
+              <h3>{item.title}</h3>
+              <p class="muted" style="font-size:.86rem;margin:0">{item.caption}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
+
 <script>
-const search=document.querySelector<HTMLInputElement>('#product-search')!; const category=document.querySelector<HTMLSelectElement>('#category-filter')!; const pills=document.querySelectorAll<HTMLButtonElement>('.filter-pill');
-function syncPills(){pills.forEach(p=>p.classList.toggle('active',p.dataset.category===category.value));}
-function filter(){let count=0;document.querySelectorAll<HTMLElement>('.shop-item').forEach(item=>{item.hidden=!(item.dataset.search!.includes(search.value.trim().toLowerCase())&&(!category.value||JSON.parse(item.dataset.categories!).includes(category.value)));if(!item.hidden)count++});document.querySelector('#result-count')!.textContent=count+' designs';document.querySelector<HTMLElement>('#no-results')!.hidden=count>0;syncPills();}
-pills.forEach(p=>p.addEventListener('click',()=>{category.value=p.dataset.category||'';filter();}));
-search.addEventListener('input',filter);category.addEventListener('change',filter);filter();
+  const search = document.querySelector<HTMLInputElement>('#product-search')!;
+  const countEl = document.querySelector<HTMLElement>('#result-count')!;
+  const noResults = document.querySelector<HTMLElement>('#no-results')!;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.shop-item'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.catalogue-group'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.catalogue-section'));
+  const wholesaleSection = document.querySelector<HTMLElement>('#wholesale');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.cat-link'));
+
+  function applySearch() {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    items.forEach((item) => {
+      const match = !q || item.dataset.search!.includes(q);
+      item.hidden = !match;
+      if (match) visible++;
+    });
+
+    groups.forEach((g) => {
+      const hasVisible = Array.from(g.querySelectorAll<HTMLElement>('.shop-item')).some((i) => !i.hidden);
+      g.hidden = !hasVisible;
+    });
+
+    sections.forEach((sec) => {
+      if (sec === wholesaleSection) {
+        sec.hidden = Boolean(q);
+        return;
+      }
+      const hasVisible = Array.from(sec.querySelectorAll<HTMLElement>('.shop-item')).some((i) => !i.hidden);
+      sec.hidden = !hasVisible;
+    });
+
+    countEl.textContent = q ? `${visible} matching` : `${items.length} products`;
+    noResults.hidden = visible > 0;
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.dataset.target;
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        e.preventDefault();
+        if (search.value.trim()) {
+          search.value = '';
+          applySearch();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navLinks.forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+        history.replaceState(null, '', id === 'catalogue-top' ? '/shop/' : `#${id}`);
+      }
+    });
+  });
+
+  // Preserve scroll position when opening a product detail page
+  document.querySelectorAll<HTMLAnchorElement>('.shop-item a').forEach((a) => {
+    a.addEventListener('click', () => {
+      sessionStorage.setItem('nagina_catalogue_scroll', String(window.scrollY));
+      sessionStorage.setItem('nagina_catalogue_search', search.value);
+    });
+  });
+
+  const savedSearch = sessionStorage.getItem('nagina_catalogue_search');
+  if (savedSearch) {
+    search.value = savedSearch;
+    sessionStorage.removeItem('nagina_catalogue_search');
+  }
+  applySearch();
+
+  const savedScroll = sessionStorage.getItem('nagina_catalogue_scroll');
+  if (savedScroll && !window.location.hash) {
+    sessionStorage.removeItem('nagina_catalogue_scroll');
+    requestAnimationFrame(() => window.scrollTo(0, Number(savedScroll)));
+  }
+
+  search.addEventListener('input', applySearch);
 </script>
